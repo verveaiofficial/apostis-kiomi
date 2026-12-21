@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Kiomi Studio: Uncensored AI, Agents and Creative Tools</title>
+<meta name="description" content="One studio for uncensored AI chat, step-by-step reasoning, a computer mode that completes tasks for you, and open-source models."/>
+<link rel="canonical" href="https://apostisofficial.vercel.app/kiomi"/>
+<meta property="og:title" content="Kiomi Studio"/>
+<meta property="og:description" content="Uncensored AI chat, reasoning and a computer mode that completes tasks for you, in one studio."/>
+<meta property="og:url" content="https://apostisofficial.vercel.app/kiomi"/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="https://apostisofficial.vercel.app/kiomi/icon.png"/>
+<meta name="twitter:card" content="summary"/>
+<link rel="icon" type="image/png" href="/kiomi/favicon.png"/>
+<link rel="apple-touch-icon" href="/kiomi/icon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:light;--bg:#FFFFFF;--surface:#F5F5F7;--ink:#010102;--ink2:#444448;--ink3:#8E8E95;--line:#E5E5E8;--chip:#F5F5F7;--btn:#010102;--btn-text:#FFFFFF;--btn-shadow:0 18px 40px -14px rgba(0,0,0,.3);--nav-bg:rgba(255,255,255,.8);--glow:rgba(0,0,0,.05);--orb1:rgba(0,0,0,.05);--orb2:rgba(0,0,0,.04);--strip-bg:#010102;--strip-text:#FFFFFF;--strip-btn:#FFFFFF;--strip-btn-text:#010102;--ease:cubic-bezier(.22,.9,.3,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#010102;--surface:#0E0E10;--ink:#F2F2F4;--ink2:#B8B8BE;--ink3:#8E8E95;--line:#1C1C1F;--chip:#0E0E10;--btn:#F2F2F4;--btn-text:#010102;--btn-shadow:0 18px 40px -14px rgba(255,255,255,.3);--nav-bg:transparent;--glow:rgba(255,255,255,.14);--orb1:rgba(255,255,255,.12);--orb2:rgba(255,255,255,.05);--strip-bg:rgba(255,255,255,.06);--strip-text:#F2F2F4;--strip-btn:#F2F2F4;--strip-btn-text:#010102;--ease:cubic-bezier(.22,.9,.3,1)}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#010102;--surface:#0E0E10;--ink:#F2F2F4;--ink2:#B8B8BE;--ink3:#8E8E95;--line:#1C1C1F;--chip:#0E0E10;--btn:#F2F2F4;--btn-text:#010102;--btn-shadow:0 18px 40px -14px rgba(255,255,255,.3);--nav-bg:transparent;--glow:rgba(255,255,255,.14);--orb1:rgba(255,255,255,.12);--orb2:rgba(255,255,255,.05);--strip-bg:rgba(255,255,255,.06);--strip-text:#F2F2F4;--strip-btn:#F2F2F4;--strip-btn-text:#010102;--ease:cubic-bezier(.22,.9,.3,1)}
+html,body{min-height:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;border:0;background:none;cursor:pointer;color:inherit}
+img,svg{display:block}
+.press{transition:transform .18s var(--ease),background .18s var(--ease),box-shadow .18s var(--ease),color .18s var(--ease)} 
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:16px clamp(20px,5vw,60px);background:var(--nav-bg);backdrop-filter:blur(18px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:600 16px 'Space Grotesk'}
+.bmark{width:42px;height:42px;border-radius:50%;background:var(--surface);position:relative;overflow:hidden;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.06),0 0 0 1px var(--line)}
+.bmark canvas{width:100%;height:100%;display:block;border-radius:50%}
+.nav ul{display:flex;gap:28px;list-style:none}
+.nav ul a{font-size:13.5px;color:var(--ink2);font-weight:500}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:768px){.nav ul{display:none}}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 24px 60px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:1100px;height:1100px;background:radial-gradient(closest-side,var(--glow),transparent 70%);pointer-events:none;z-index:-1}
+.orb{position:absolute;top:120px;width:540px;height:540px;z-index:-1;opacity:.55;pointer-events:none;animation:float 18s ease-in-out infinite}
+.orb div{position:absolute;inset:0;border-radius:50%;filter:blur(40px)}
+.orb .o1{background:radial-gradient(circle at 30% 30%,var(--orb1),transparent 60%);animation:spin 40s linear infinite}
+.orb .o2{background:radial-gradient(circle at 70% 60%,var(--orb2),transparent 60%);animation:spin 55s linear reverse infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-30px)}}
+h1{font:600 clamp(42px,7vw,84px)/1.02 'Space Grotesk';letter-spacing:-.03em;max-width:920px}
+h1 .grad{color:var(--ink)}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+.sub{margin:22px auto 0;max-width:560px;font-size:clamp(15px,1.6vw,17px);color:var(--ink2);line-height:1.55}
+.launch{margin-top:44px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+@media(max-width:480px){.launch{gap:10px}.launch .btn-primary{padding:14px 20px;font-size:13.5px;gap:8px}.launch .btn-install{padding:14px 18px;font-size:13.5px;gap:8px}}
+.btn-primary,.btn-install,.cta-strip .btn-white{position:relative;overflow:hidden;cursor:pointer}
+.btn-primary{background:var(--btn);color:var(--btn-text);padding:17px 28px;border-radius:12px;font:600 15px 'Inter';display:inline-flex;align-items:center;gap:10px;box-shadow:var(--btn-shadow)}
+.btn-primary .arr{display:inline-flex;align-items:center}
+.btn-primary .arr svg{width:16px;height:16px}
+.btn-install{padding:17px 24px;border-radius:12px;font:500 15px 'Inter';color:var(--ink2);border:1px solid var(--line);display:inline-flex;align-items:center;gap:10px;background:var(--surface);transition:transform .18s var(--ease),background .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease)}
+.btn-install:hover{border-color:var(--ink);color:var(--ink);background:var(--chip)}
+.section{padding:80px clamp(24px,6vw,80px);max-width:1200px;margin:0 auto}
+.section.tight{padding-top:60px}
+.sec-eyebrow{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--ink2);text-transform:uppercase;margin-bottom:14px}
+.sec-title{font:600 clamp(32px,4.5vw,52px)/1.05 'Space Grotesk';letter-spacing:-.02em;max-width:720px}
+.sec-sub{margin-top:18px;max-width:620px;color:var(--ink2);font-size:16px}
+.pillars{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.caps{margin-top:64px;display:grid;grid-template-columns:repeat(2,1fr);gap:48px 56px}
+.pillar{display:flex;flex-direction:column;gap:14px}
+.pillar h3{font:600 20px 'Space Grotesk';letter-spacing:-.01em}
+.pillar p{font-size:14px;color:var(--ink2);line-height:1.55}
+@media(max-width:860px){.pillars{grid-template-columns:1fr;gap:32px}}
+@media(max-width:720px){.caps{grid-template-columns:1fr;gap:32px}}
+.cta-strip{background:var(--strip-bg);color:var(--strip-text);padding:clamp(40px,6vw,80px) clamp(24px,5vw,60px);display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;margin:0;width:100%}
+.cta-strip h2{font:600 clamp(28px,4vw,44px)/1.1 'Space Grotesk';letter-spacing:-.02em;max-width:560px}
+.cta-strip .btn-white{background:var(--strip-btn);color:var(--strip-btn-text);padding:18px 30px;border-radius:16px;font:600 15px 'Inter';display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.cta-strip .arr{display:inline-flex;align-items:center}
+.cta-strip .arr svg{width:16px;height:16px}
+footer{border-top:1px solid var(--line);padding:40px clamp(24px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:20px;font-size:12.5px;color:var(--ink3)}
+footer b{color:var(--ink);font-weight:600}
+.socials{display:flex;align-items:center;gap:12px}
+.socials a{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink2);transition:color .2s,background .2s,transform .2s var(--ease)}
+.socials a:hover{color:var(--ink);background:var(--chip);transform:translateY(-2px)}
+.socials svg{width:20px;height:20px}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:10px;max-width:100%}
+.legal-links a{color:var(--ink3);transition:color .2s;white-space:nowrap}
+.legal-links a:hover{color:var(--ink)}
+.section{position:relative;overflow:hidden}.section::before,.cta-strip::before{content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:460px;height:320px;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);pointer-events:none;z-index:0}.section>*,.cta-strip>*{position:relative;z-index:1}.cta-strip{position:relative;overflow:hidden;border-top:0.5px solid var(--line);border-bottom:0.5px solid var(--line)}
+body::before{content:"";position:fixed;inset:-10%;background:radial-gradient(ellipse 85% 60% at 80% 35%,var(--glow),transparent 75%);filter:blur(30px);pointer-events:none;z-index:-1;transform:translateZ(0)}.hero::before,.section::before,.cta-strip::before{display:none}
+.btn,.btn-primary,.btn-install,.btn-white,.cta-strip .btn-white{box-sizing:border-box;height:48px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding-top:0;padding-bottom:0;line-height:1}
+button,a[class*="btn"],[class*="btn-"],.btn{border-radius:14px!important}
+</style>
+<style id="kiomiRipple">
+.btn-primary,.btn-install,.btn-white,.btn-android,.btn,.press{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.k-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.28;transform:scale(0);animation:kRipple .8s cubic-bezier(.22,.9,.3,1) forwards}
+.btn-primary .k-ripple,.btn-android .k-ripple,.btn-pink .k-ripple{background:#fff;opacity:.4}
+@keyframes kRipple{to{transform:scale(1);opacity:0}}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://apostisofficial.vercel.app/kiomi/#product",
+  "name": "Kiomi Studio",
+  "alternateName": [
+    "Kiomi",
+    "Kiomi AI",
+    "Kiomi by Apostis",
+    "Apostis Kiomi Studio"
+  ],
+  "applicationCategory": "AIApplication",
+  "operatingSystem": "Web",
+  "url": "https://apostisofficial.vercel.app/kiomi",
+  "description": "Kiomi Studio is Apostis's AI studio: AI chat in modes for reasoning, a computer mode that completes tasks for you, and an uncensored companion, with a choice of open-source models.",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@id": "https://apostisofficial.vercel.app/#organization"
+  }
+}
+</script>
+<style>
+.sf{border-top:1px solid var(--line,#E5E5E8);padding:44px clamp(24px,6vw,80px);display:flex;flex-direction:column;align-items:center;gap:22px;font-size:13px;line-height:1.5;color:var(--ink3,#8E8E95);background:transparent;font-family:system-ui,-apple-system,'Inter',Segoe UI,Roboto,sans-serif}
+.sf-mark{width:48px;height:auto;display:block}
+.sf-social{display:flex;align-items:center;gap:12px}
+.sf-social a{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:var(--ink2,#444448);transition:color .2s,background .2s}
+.sf-social a:hover{color:var(--ink,#010102);background:var(--chip,rgba(0,0,0,.05))}
+.sf-social svg{width:20px;height:20px}
+.sf-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;width:100%;max-width:640px;text-align:left}
+@media(min-width:640px){.sf-cols{grid-template-columns:repeat(3,1fr)}}
+.sf-h{font:600 13px 'Space Grotesk',sans-serif;color:var(--ink,#010102);margin:0 0 8px}
+.sf-cols a{display:block;color:var(--ink2,#444448);padding:4px 0;font-size:14px;text-decoration:none;transition:color .2s}
+.sf-cols a:hover{color:var(--ink,#010102)}
+.sf-copy{text-align:center}
+</style>
+</head>
+<body>
+
+<main id="landing">
+  <nav class="nav" id="nav">
+    <div class="brand">
+      <div class="bmark">
+        <canvas id="logoCanvas" width="84" height="84"></canvas>
+      </div>
+      Kiomi
+    </div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="/kiomi/thinking">Thinking</a></li>
+      <li><a href="/kiomi/computer">Computer</a></li>
+      <li><a href="/kiomi/waifu">Uncensored companion</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="orb"><div class="o1"></div><div class="o2"></div></div>
+    <h1>Kiomi Studio, your AI studio for <span class="grad">chat, reasoning and agents</span>.</h1>
+    <p class="sub">Kiomi answers what others won't, teaches what others dodge, and builds whatever you imagine. Unfiltered where it matters most.</p>
+
+    <div class="launch">
+      <a href="https://apostiskiomi.vercel.app" class="btn-primary">
+        Try Kiomi Studio
+        <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="sec-eyebrow">What Kiomi does</div>
+    <h2 class="sec-title">Unfiltered mind. Full studio.</h2>
+    <p class="sec-sub">Most AIs hold back. Kiomi doesn't. It answers, thinks, and creates — all in one place.</p>
+
+    <div class="pillars">
+      <div class="pillar">
+        <h3>Uncensored answers</h3>
+        <p>No sanitized answers, no corporate hedging. Kiomi goes deep on topics other AIs flat-out refuse to touch.</p>
+      </div>
+      <div class="pillar">
+        <h3>Deep reasoning</h3>
+        <p>Heavy research, real analysis, genuine thought. It goes deep when you need it to.</p>
+      </div>
+      <div class="pillar">
+        <h3>Full creative studio</h3>
+        <p>Build apps, generate images, write, design, and more. If you can think it, Kiomi can shape it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="capabilities">
+    <div class="sec-eyebrow">Capabilities</div>
+    <h2 class="sec-title">One brain. Every skill.</h2>
+    <p class="sec-sub">Pick a mode: Thinking, Computer or Uncensored companion. Then pick a model to run it, including NVIDIA Nemotron 3 Ultra, Poolside Laguna XS 2.1 and other open-source models.</p>
+
+    <div class="caps">
+      <div class="pillar">
+        <h3>Answers what others dodge</h3>
+        <p>Unfiltered teaching on controversial, uncomfortable, and nuanced topics. The stuff other AIs won't even attempt.</p>
+      </div>
+      <div class="pillar">
+        <h3>Thinks deeply</h3>
+        <p>Synthesizes sources, weighs angles, and reasons hard before it speaks. Depth over speed.</p>
+      </div>
+      <div class="pillar">
+        <h3>Builds &amp; creates</h3>
+        <p>Full apps, sites, tools, and projects. It ships with you, not just for you.</p>
+      </div>
+      <div class="pillar">
+        <h3>Generates &amp; edits</h3>
+        <p>Uncensored image generation and editing. Creates visuals other AIs refuse to — no restrictions, no watermarks, just your prompt and Kiomi.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <h2>Ready to make<br/>something real?</h2>
+    <a href="https://apostiskiomi.vercel.app" class="btn-white">
+      Try Kiomi now
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+    </a>
+  </div>
+
+  <footer class="sf">
+  <img class="sf-mark" src="/apostis-mark.png" alt="Apostis"/>
+  <div class="sf-social">
+    <a href="https://x.com/ApostisKiomi" target="_blank" rel="noopener" aria-label="X" class="press"> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> </a>
+<a href="https://www.instagram.com/apostisofficial" target="_blank" rel="noopener" aria-label="Instagram" class="press"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> </a>
+<a href="https://github.com/Apostis-Official" target="_blank" rel="noopener" aria-label="GitHub" class="press"> <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg> </a>
+  </div>
+  <div class="sf-cols">
+    <div><p class="sf-h">Docs</p><a href="/docs/brand">Brand</a><a href="/docs/products">Products</a><a href="/docs/kiomi">Kiomi Studio</a><a href="/docs/faq">FAQ</a><a href="/docs/contact">Contact</a></div>
+    <div><p class="sf-h">Kiomi</p><a href="/kiomi">Kiomi Studio</a><a href="/kiomi/thinking">Thinking</a><a href="/kiomi/computer">Computer</a><a href="/kiomi/waifu">Uncensored companion</a></div>
+    <div><p class="sf-h">Legal</p><a href="/kiomi/terms-of-service">Terms of Service</a><a href="/kiomi/privacy-policy">Privacy Policy</a></div>
+  </div>
+  <div class="sf-copy">© 2026 Apostis. All rights reserved.</div>
+</footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const nav = $('#nav');
+const landing = $('#landing');
+
+const T_LANDING = 'Kiomi Studio: Uncensored AI, Agents and Creative Tools';
+const STUDIO_URL = 'https://apostiskiomi.vercel.app';
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  if(a.classList.contains('btn-primary') || a.classList.contains('btn-install') || a.classList.contains('btn-white')) return;
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+function loadLanding() {
+  landing.style.display = 'block';
+  document.title = T_LANDING;
+}
+
+function checkRoute() {
+  if (window.location.pathname.startsWith('/studio')) {
+    // Hard redirect if someone visits /studio directly
+    window.location.href = STUDIO_URL;
+  } else {
+    loadLanding();
+  }
+}
+window.addEventListener('popstate', checkRoute);
+checkRoute();
+
+document.querySelectorAll('.btn-primary, .btn-install, .btn-white').forEach(btn => {
+  btn.addEventListener('click', function(e) {
+    if (this.classList.contains('k-busy')) return;
+    const href = this.getAttribute('href');
+    const isExternal = href && (href.startsWith('http://') || href.startsWith('https://'));
+    const isAnchor = href && href.startsWith('#');
+    
+    if (isExternal || isAnchor) {
+      e.preventDefault();
+      this.classList.add('k-busy');
+      setTimeout(() => {
+        this.classList.remove('k-busy');
+        if (href === STUDIO_URL) {
+          // Hard redirect instead of iframe
+          window.location.href = STUDIO_URL;
+        } else if (isExternal) {
+          window.open(href, '_blank', 'noopener');
+        } else if (isAnchor) {
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 350);
+    }
+  });
+});
+
+/* Kiomi orb — exact paintOrb + ORB_BLOBS + orbSpeed from the app's src/orb.ts */
+(function(){
+  const canvas = document.getElementById('logoCanvas');
+  if(!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = 84, H = 84, R = 42, cx = W / 2, cy = H / 2;
+  const ORB_BASE_R = 42;
+
+  const ORB_BLOBS = [
+    { fx: 0.71, fy: 1.13, phase: 0.0, amp: 0.52, r: 40, color: "#00c8ff" },
+    { fx: 1.31, fy: 0.83, phase: 1.2, amp: 0.48, r: 38, color: "#2f6bff" },
+    { fx: 0.93, fy: 1.41, phase: 2.1, amp: 0.44, r: 35, color: "#00e5d0" },
+    { fx: 1.17, fy: 0.67, phase: 0.8, amp: 0.5, r: 33, color: "#6f8dff" },
+    { fx: 1.53, fy: 1.27, phase: 1.7, amp: 0.38, r: 30, color: "#0a5cff" },
+    { fx: 0.79, fy: 1.63, phase: 3.0, amp: 0.42, r: 32, color: "#8fd8ff" },
+    { fx: 1.23, fy: 0.91, phase: 4.2, amp: 0.35, r: 29, color: "#00b3ff" },
+    { fx: 0.61, fy: 1.37, phase: 5.1, amp: 0.46, r: 36, color: "#4a5cff" },
+  ];
+
+  const SLOW = 0.12, FAST = 2.2, CYCLE = 5000;
+  function orbSpeed(now) {
+    const s = (Math.sin(((now % CYCLE) / CYCLE) * Math.PI * 2 - Math.PI / 2) + 1) / 2;
+    return SLOW + (FAST - SLOW) * s;
+  }
+
+  function paintOrb(ctx, cx, cy, R, t) {
+    const k = R / ORB_BASE_R;
+    const x0 = cx - R, y0 = cy - R, w = R * 2, h = R * 2;
+
+    // soft blue base wash
+    const bg = ctx.createRadialGradient(cx, cy - 0.3 * R, 0, cx, cy, R);
+    bg.addColorStop(0.0, "#ffffff");
+    bg.addColorStop(0.45, "#eef6ff");
+    bg.addColorStop(1.0, "#dbeaff");
+    ctx.fillStyle = bg;
+    ctx.fillRect(x0, y0, w, h);
+
+    ORB_BLOBS.forEach((b) => {
+      const bx = cx + Math.sin(b.fx * t + b.phase) * R * b.amp;
+      const by = cy + Math.cos(b.fy * t + b.phase * 1.4) * R * b.amp;
+      const br = b.r * k * (1 + 0.08 * Math.sin(b.fx * t * 2.3 + b.phase));
+      const g = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+      g.addColorStop(0.0, b.color + "ff");
+      g.addColorStop(0.35, b.color + "d9");
+      g.addColorStop(0.7, b.color + "5c");
+      g.addColorStop(1.0, b.color + "00");
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fillStyle = g;
+      ctx.fill();
+    });
+
+    // soft light bloom
+    const glow = ctx.createRadialGradient(cx - 0.25 * R, cy - 0.4 * R, 0, cx - 0.25 * R, cy - 0.4 * R, R * 1.05);
+    glow.addColorStop(0.0, "rgba(255,255,255,0.55)");
+    glow.addColorStop(0.45, "rgba(210,235,255,0.18)");
+    glow.addColorStop(1.0, "rgba(180,215,255,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(x0, y0, w, h);
+
+    // gentle vignette to deepen the blue at the rim
+    const vig = ctx.createRadialGradient(cx, cy, R * 0.55, cx, cy, R);
+    vig.addColorStop(0.0, "rgba(20,70,170,0)");
+    vig.addColorStop(1.0, "rgba(20,70,170,0.16)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(x0, y0, w, h);
+  }
+
+  let lastTime = performance.now(), t = 0;
+  function draw(now) {
+    const dt = now - lastTime; lastTime = now;
+    t += orbSpeed(now) * dt * 0.001;
+    ctx.clearRect(0, 0, W, H);
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    paintOrb(ctx, cx, cy, R, t);
+    ctx.restore();
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+</script>
+<script>
+(function(){
+  var SEL='.btn-primary,.btn-install,.btn-white,.btn-android,.btn,.press';
+  document.addEventListener('pointerdown',function(e){
+    var b=e.target.closest(SEL); if(!b) return;
+    var r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2;
+    var d=document.createElement('span'); d.className='k-ripple';
+    d.style.width=d.style.height=s+'px';
+    d.style.left=(e.clientX-r.left-s/2)+'px';
+    d.style.top=(e.clientY-r.top-s/2)+'px';
+    b.appendChild(d);
+    setTimeout(function(){d.remove();},900);
+  });
+})();
+</script>
+</body>
+</html>
